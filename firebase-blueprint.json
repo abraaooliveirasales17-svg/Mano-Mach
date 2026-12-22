@@ -1,0 +1,231 @@
+{
+  "entities": {
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Configuracoes privadas e perfil do usuario Nano Mech",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID do usuario autenticado"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120,
+          "description": "Nome exibido"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 0,
+          "maxLength": 200,
+          "description": "Email privado da conta Google"
+        },
+        "batteryMode": {
+          "type": "string",
+          "enum": ["auto", "eco", "performance"],
+          "description": "Perfil de consumo de bateria"
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["dark", "light"],
+          "description": "Tema da interface"
+        },
+        "deviceProfile": {
+          "type": "string",
+          "enum": ["auto", "mobile", "desktop"],
+          "description": "Adaptacao de layout"
+        },
+        "autoMemory": {
+          "type": "boolean",
+          "description": "Extracao automatica de memorias"
+        },
+        "deepResearchDefault": {
+          "type": "boolean",
+          "description": "Ativar pesquisa profunda por padrao"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp de criacao no servidor"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp da ultima atualizacao no servidor"
+        }
+      },
+      "required": ["uid", "displayName", "email", "batteryMode", "theme", "deviceProfile", "autoMemory", "deepResearchDefault", "createdAt", "updatedAt"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Conversa ou sessao de pesquisa profunda salva na nuvem propria",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["chat", "research"]
+        },
+        "pinned": {
+          "type": "boolean"
+        },
+        "messageCount": {
+          "type": "number"
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "title", "mode", "pinned", "messageCount", "lastMessagePreview", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Mensagem individual pertencente a uma conversa",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chatId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60000
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["chat", "research"]
+        },
+        "sources": {
+          "type": "array",
+          "description": "Fontes citadas pela pesquisa profunda (max 20)"
+        },
+        "memoryRefs": {
+          "type": "array",
+          "description": "IDs de memorias utilizadas na resposta (max 20)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "chatId", "role", "content", "mode", "sources", "memoryRefs", "createdAt"]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "Registro de memoria infinita de longo prazo do usuario",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "category": {
+          "type": "string",
+          "enum": ["preferencia", "fato", "projeto", "contato", "conhecimento"]
+        },
+        "tags": {
+          "type": "array",
+          "description": "Tags curtas para indexacao (max 10)"
+        },
+        "importance": {
+          "type": "number"
+        },
+        "sourceChatId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "content", "category", "tags", "importance", "sourceChatId", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "Perfil privado e configuracoes de cada usuario"
+    },
+    "/users/{userId}/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Historico de conversas e pesquisas de cada usuario"
+    },
+    "/users/{userId}/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Mensagens vinculadas a uma conversa do usuario"
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryItem" },
+      "description": "Cofre de memoria infinita sincronizado na nuvem"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Nano Mech",
+  "description": "Agente inteligente adaptativo com pesquisa profunda, memória infinita, acesso offline completo, tarefas anônimas no dispositivo e nuvem própria.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
